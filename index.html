@@ -1,0 +1,558 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Minecraft Fridays</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday classroom: a teacher's reusable playbook, projected and planned from
+   IDEA a creative-mode hotbar: 18 numbered slots, one per Friday, grouped by concept
+   PICTURE the 18-slot grid itself, colored by unit, opening each challenge
+   COLOUR night green-black ground, cream ink, amber accent (same as Wrap It Up and Skyfall decks), five unit colors
+   TYPE Space Grotesk + JetBrains Mono for code
+   LAYOUT title over full-width grid; challenge plan below in two columns on laptop, one on phone */
+:root{color-scheme:dark;--bg:#16201B;--bg2:#1E2B25;--bg3:#0E1612;--ink:#EEEADF;--mute:#A3B3AA;--dim:#6E7F76;--amb:#F2A93B;--line:#2E3D35;
+--uA:#F2A93B;--uB:#6FC3DF;--uC:#9AD06B;--uD:#E58AB8;--uE:#C9A6F5}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'Space Grotesk',Arial,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+.sub{color:var(--mute);font-size:18px;margin:0;max-width:62ch}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:24px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--mute)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:2px;display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;background:var(--bg3);padding:10px;border-radius:10px;border:2px solid var(--line)}
+.slot{appearance:none;border:0;font:inherit;color:var(--ink);text-align:left;cursor:pointer;background:var(--bg2);border-radius:6px;padding:10px 12px 12px;min-height:96px;display:flex;flex-direction:column;gap:4px;border-top:6px solid var(--u);position:relative;transition:transform .12s,background .12s}
+.slot:hover{background:#263830;transform:translateY(-2px)}
+.slot:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+.slot.on{background:#2C4237;box-shadow:inset 0 0 0 2px var(--u)}
+.slot b{font:700 26px/1 'JetBrains Mono',monospace;color:var(--u)}
+.slot span{font-size:15px;font-weight:600;line-height:1.2}
+.slot em{font-style:normal;font-size:13px;color:var(--mute)}
+.slot .done{position:absolute;top:8px;right:10px;font-size:13px;color:var(--amb);font-weight:700}
+.plan{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+.card{background:var(--bg2);border-radius:12px;padding:20px 22px;margin-bottom:18px}
+.card h3{margin:0 0 10px;font-size:20px}
+.card p{margin:0 0 10px}
+.card p:last-child{margin-bottom:0}
+.lab{font-size:14px;font-weight:600;color:var(--mute);margin:0 0 4px}
+.head{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;margin-bottom:18px}
+.bignum{font:700 64px/0.9 'JetBrains Mono',monospace;color:var(--u)}
+.head h2{font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px}
+.head .hook{margin:0;color:var(--mute);font-size:18px;max-width:52ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--bg3);color:var(--mute);border:1px solid var(--line)}
+.chip.u{color:var(--bg);background:var(--u);border-color:var(--u);font-weight:700}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
+button.act{font:600 15px 'Space Grotesk',sans-serif;border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer;border:2px solid var(--amb);background:var(--amb);color:#1A1508}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button.ghost[aria-pressed=true]{border-color:var(--amb);color:var(--amb)}
+.code{font:14px/1.6 'JetBrains Mono',monospace;background:var(--bg3);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:pre;margin:0}
+.code .n{color:var(--amb);font-weight:700}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}
+ol.steps li:first-child{border-top:0;padding-top:0}
+ol.steps li::before{content:counter(s);grid-row:span 2;width:32px;height:32px;border-radius:50%;background:var(--amb);color:#1A1508;font-weight:700;display:grid;place-items:center}
+ol.steps .see{color:var(--mute);font-size:15px}
+ol.steps .see b{color:var(--ink);font-weight:600}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.three div{background:var(--bg3);border-radius:8px;padding:12px}
+.three h4{margin:0 0 4px;font-size:15px;color:var(--amb)}
+.three p{font-size:14px;margin:0 0 6px}
+.three code,.mono{font:13px/1.45 'JetBrains Mono',monospace;color:var(--ink);overflow-wrap:anywhere}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 0;color:var(--mute)}
+ul.tight{margin:0;padding-left:20px}
+ul.tight li{margin-bottom:6px}
+.why{border-left:4px solid var(--amb)}
+.routine{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}
+.routine div{background:var(--bg2);border-radius:10px;padding:14px}
+.routine b{display:block;font:700 22px 'JetBrains Mono',monospace;color:var(--amb)}
+.routine span{font-size:14px;color:var(--mute)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.keep a{color:var(--amb)}
+.foot{color:var(--dim);font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{text-align:left;padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+/* board mode */
+[hidden]{display:none!important}
+.code,.bcode,.mono,.three code,.slot b,.bignum{font-variant-ligatures:none;font-feature-settings:"calt" 0,"liga" 0}
+#board{position:fixed;inset:0;background:var(--bg);z-index:10;display:flex;flex-direction:column;padding:max(24px,env(safe-area-inset-top,0px)) max(5vw,16px) max(16px,env(safe-area-inset-bottom,0px))}
+#board .bbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#board .bbar .where{color:var(--mute);font-size:16px;margin-right:auto}
+#bslide{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:1300px;width:100%;margin:0 auto;padding:16px 0;overflow:auto}
+.bl{font-size:clamp(16px,1.8vw,26px);color:var(--mute);margin:0 0 10px;font-weight:500}
+.bt{font-size:clamp(28px,4.4vw,64px);line-height:1.08;letter-spacing:-.02em;margin:0 0 24px;font-weight:700}
+.bcode{font:clamp(14px,1.9vw,30px)/1.5 'JetBrains Mono',monospace;background:var(--bg3);border-radius:14px;padding:clamp(14px,2vw,28px) clamp(16px,2.4vw,40px);white-space:pre;overflow-x:auto;color:var(--dim)}
+.bcode .n{color:var(--amb);font-weight:700}
+.bcode .o{color:var(--mute)}
+.bsee{margin-top:18px;border:3px solid var(--line);border-radius:14px;padding:14px 24px;font-size:clamp(16px,2vw,30px)}
+.bsee b{display:block;font-size:.6em;color:var(--mute)}
+.btext{font-size:clamp(18px,2.4vw,38px);line-height:1.3;margin:0 0 16px;max-width:40ch}
+.bcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.bcards div{background:var(--bg2);border-radius:14px;padding:clamp(12px,1.6vw,24px)}
+.bcards h4{margin:0 0 6px;color:var(--amb);font-size:clamp(18px,2vw,32px)}
+.bcards p{margin:0;font-size:clamp(15px,1.5vw,24px)}
+.bq{background:#FBEED3;color:#1A1508;border-radius:14px;padding:clamp(14px,1.6vw,26px) clamp(16px,2vw,32px);font-size:clamp(18px,2.4vw,40px);font-weight:600;line-height:1.2;margin:0 0 16px}
+.accent{background:var(--amb)}
+.accent .bl{color:#4A3A12}.accent .bt{color:#1A1508}
+@media(max-width:900px){.plan{grid-template-columns:minmax(0,1fr)}.routine{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.two,.three,.bcards{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.slot{transition:none}}
+</style>
+
+<div class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Minecraft Fridays</h1>
+      <p class="sub">18 MakeCode challenges, one per Friday, in the same four-step routine as Wrap It Up. Every one stands alone, so any semester can start anywhere. Pick a slot to open its plan, or put it on the board.</p>
+    </div>
+    <div class="legend" id="legend"></div>
+  </div>
+  <nav class="grid" id="grid" aria-label="Challenges"></nav>
+</div></div>
+
+<main class="band" style="padding-top:8px"><div class="wrap" id="detail"></div></main>
+
+<section class="band" style="background:var(--bg3)"><div class="wrap">
+  <h2 style="font-size:30px;margin:0 0 4px;letter-spacing:-.02em">How every Friday runs</h2>
+  <p class="sub">About 50 minutes. On a short day, cut Make It Yours down to its first card.</p>
+  <div class="routine">
+    <div><b>5 min</b><span>Before the screens: the hands-on starter. Nobody logs in until it's done.</span></div>
+    <div><b>5 min</b><span>Predict: show the finished program on the board. What will it build?</span></div>
+    <div><b>20 min</b><span>Four steps. Read the sentence, add only the orange block, Play, T, type the command, check "You should see."</span></div>
+    <div><b>10 min</b><span>Make it yours: First, Then, Stretch. One change at a time, run after each.</span></div>
+    <div><b>5 min</b><span>Exit card: two questions, answered in their own words.</span></div>
+  </div>
+  <div class="two" style="margin-top:28px">
+    <div class="card">
+      <h3>Before the first Friday</h3>
+      <ul class="tight">
+        <li><b>Creative mode, flat area.</b> Several challenges launch students into the air, and the agent builds best on level ground.</li>
+        <li><b>Cheats on.</b> Then you can clean up with <span class="mono">/kill @e[type=chicken]</span> after Chicken Rain.</li>
+        <li><b>Show Coordinates on</b> in world settings. Challenges 1 and 5 use it.</li>
+        <li><b>Difficulty doesn't matter.</b> Nothing here spawns monsters or uses lightning, the two things that broke Pig Zapper. Only animals, blocks, the agent, and teleports.</li>
+        <li><b>Run each one yourself first.</b> I couldn't test these in Minecraft. Block names (wool colors, fish, fences) can differ by version, so the "Check before class" list on each plan names what to look for.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>8th grade: the Python track</h3>
+      <p>Build each challenge in Blocks first, then click the Python tab. MakeCode writes the Python for you, with the exact names your version uses. The 8th grade task on each plan is a change they make by typing in Python only, never dragging.</p>
+      <p>That keeps the concept in front and the spelling honest: if a typed name is wrong, the editor underlines it, and they compare it to what Blocks generated.</p>
+      <h3 style="margin-top:18px">Already in your library</h3>
+      <p class="keep"><a href="https://claude.ai/artifact/7znTrQt63FwSqX19eYWaBn">Wrap It Up</a> (giant gift, flat slices) fits right after #4. <a href="https://claude.ai/artifact/B1Xw1ZprjSB594SLeRSqkc">Skyfall Jr.</a> (water pool and teleport) fits after #5. With those two you have 20 Fridays.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:4px">
+    <h3>Standards key</h3>
+    <p class="lab">Kansas / 2026 CSTA middle school standards, paraphrased</p>
+    <div class="scroll"><table id="stdtable"></table></div>
+  </div>
+  <p class="foot">CC BY-NC-SA 4.0, A.H. Grindstaff. Blocks are written in MakeCode for Minecraft Education wording; check names against your version.</p>
+</div></section>
+
+<div id="board" hidden role="dialog" aria-label="Board mode">
+  <div class="bbar">
+    <span class="where" id="bwhere"></span>
+    <button class="act ghost" id="bprev">◀ Back</button>
+    <button class="act" id="bnext">Next ▶</button>
+    <button class="act ghost" id="bfull">Full screen</button>
+    <button class="act ghost" id="bclose">Close</button>
+  </div>
+  <div id="bslide"></div>
+</div>
+
+<script>
+{
+const UNITS={A:['Where things go','--uA'],B:['Repeat it','--uB'],C:['Events and variables','--uC'],D:['If this, then that','--uD'],E:['Name it, share it','--uE']};
+const STD={
+'MS-ALG-PS-02':'Model an algorithm with a flowchart or pseudocode that combines control structures',
+'MS-ALG-PS-03':'Check whether an algorithm gives the right results for given inputs',
+'MS-PRO-PD-12':'Use procedures (functions) to make code clearer and reusable',
+'MS-PRO-PD-15':'Build a program through inclusive collaboration',
+'MS-PRO-VD-16':'Use variables of different data types to store and change data',
+'MS-PRO-RD-17':'Explain what loops, ifs, variables, and procedures do in a piece of code',
+'MS-PRO-TR-19':'Test, refine, and document changes systematically',
+'MS-PRO-TR-20':'Improve a program based on feedback from its users'};
+
+// code lines: [step added, text, last step shown (optional)]
+const C=[
+{u:'A',name:'Which Way Is Up?',cmd:'axes',hook:'Three colored lines shoot out from your feet. Which number sent which one up?',
+concept:'Each of the three numbers is one direction: east-west, up-down, north-south.',std:['MS-ALG-PS-03'],habit:'Precision',builds:'Nothing. A good first Friday.',
+start:'Tape three signs in the room: one wall says "first number +", the ceiling says "middle number +", another wall says "last number +". Call out positions like ~3 ~0 ~0 and students step it out. Then call ~0 ~0 ~-2.',
+trip:'The minus sign. Some step forward anyway.',hear:'"Minus just means the other way."',
+code:[[1,'on chat command "axes"'],[2,'    fill with red wool from ~1 ~0 ~0 to ~10 ~0 ~0'],[3,'    fill with lime wool from ~0 ~1 ~0 to ~0 ~10 ~0'],[4,'    fill with blue wool from ~0 ~0 ~1 to ~0 ~0 ~10']],
+steps:[['Rename the chat command to axes.','Nothing builds yet. That is right: the command runs, it just has nothing inside.'],
+['Add a red fill where only the first number changes.','A red line, 10 blocks long, along the ground.'],
+['Add a lime fill where only the middle number changes.','A green line going straight up.'],
+['Add a blue fill where only the last number changes.','A blue line along the ground, at a right angle to the red one.']],
+why:['One number moves, two stay put','In every fill, two numbers stay 0 and one changes. The one that changes picks the direction. First is east-west, middle is up-down, last is north-south. Walk along the red line with coordinates on and watch only the first number change.'],
+yours:[['Your colors','Any three wool or concrete colors.','fill with orange wool ...'],['Longer lines','Make all three 20 long. Which numbers change?','to ~20 ~0 ~0'],['A full star','Add three more lines going the minus way.','from ~-1 ~0 ~0\nto   ~-10 ~0 ~0']],
+exit:[['Which number made the line go up, and how do you know?','The middle number. It was the only one that changed in the lime fill.'],['Predict: a fill from ~0 ~0 ~-1 to ~0 ~0 ~-10. Where does it go?','Along the ground, the opposite way from the blue line.']],
+checks:['Show Coordinates is in the world settings. Turn it on before class.','Check the wool color names in the block picker.'],
+themes:['School colors','Holiday colors: red, green, white','Team table colors'],
+py:'Find the three fill lines in Python. Change only the numbers to make every line 15 long.'},
+
+{u:'A',name:'Instant Hideout',cmd:'hideout',hook:'A wooden hut with a door appears in one command. The trick is filling it with nothing.',
+concept:'Air is a block too. A second fill can carve out the first, but only if it comes after.',std:['MS-ALG-PS-03'],habit:'Persistence',builds:'#1 for the numbers.',
+start:'On grid paper, shade a 5 by 5 square. Cover the middle 3 by 3 with a sticky note. Ask: what if the sticky note went down first and you shaded after?',
+trip:'Doing it the other way round covers the sticky note.',hear:'"The last one wins."',
+code:[[1,'on chat command "hideout"'],[2,'    fill with oak planks from ~2 ~0 ~2 to ~6 ~4 ~6'],[3,'    fill with air from ~3 ~0 ~3 to ~5 ~3 ~5'],[4,'    fill with air from ~4 ~0 ~2 to ~4 ~1 ~2']],
+steps:[['Rename the chat command to hideout.','Nothing yet.'],
+['Fill a solid box of oak planks.','A solid wooden cube beside you.'],
+['Fill it with air, one block in from every wall.','Nothing looks different from outside. Break a plank: it is hollow.'],
+['Fill a 1 by 2 slice of air in the front wall.','A doorway. Walk in.']],
+why:['Last fill wins','Code runs top to bottom. The planks go in first, then the air replaces what is inside. Swap the two blocks and run it: the planks fill the hollow right back in. The hollow goes from 3 to 5 because the walls sit on 2 and 6.'],
+yours:[['Your walls','Stone bricks, snow, anything.','fill with stone bricks ...'],['Windows','A fill where all three numbers stay the same is one block.','fill with glass\nfrom ~2 ~2 ~4 to ~2 ~2 ~4'],['Two floors','Make it taller, then add a flat slice of planks in the middle.','to ~6 ~8 ~6']],
+exit:[['Why does the air block go after the planks?','Code runs top to bottom, and the last fill wins. Air after planks carves the box.'],['The box goes from ~2 to ~6. Why does the hollow go from ~3 to ~5?','One block in on each side leaves the walls standing.']],
+checks:['Search "air" in the block picker; it can hide at the bottom.','Creative mode so students can break a plank to check inside.'],
+themes:['Snow fort (snow blocks)','Haunted shack (dark oak)','Greenhouse (glass)'],
+py:'Move the air line above the planks line by cutting and pasting in Python. Run it, explain what happened, then put it back.'},
+
+{u:'A',name:'Fish Tank',cmd:'tank',hook:'A glass aquarium, full of water, with a fish swimming in it.',
+concept:'An inside is one smaller on every side. Leave the floor, open the top.',std:['MS-ALG-PS-03'],habit:'Attention to detail',builds:'#2 (carving a box).',
+start:'Side view on grid paper: draw a box 7 wide and 6 tall. Color the squares that stay glass, then the water. Count: how many glass squares on the floor? On top?',
+trip:'Students color water down to the bottom row and lose the floor.',hear:'"Water starts one up, not at zero."',
+code:[[1,'on chat command "tank"'],[2,'    fill with glass from ~2 ~0 ~2 to ~8 ~5 ~8'],[3,'    fill with water from ~3 ~1 ~3 to ~7 ~5 ~7'],[4,'    spawn tropical fish at ~5 ~2 ~5']],
+steps:[['Rename the chat command to tank.','Nothing yet.'],
+['Fill a solid glass box.','A big glass cube. It looks like a crystal.'],
+['Fill water inside, one block in from the walls, starting one block up.','A full tank with a glass floor and an open top.'],
+['Spawn a fish in the middle of the water.','One fish swimming in your tank.']],
+why:['Keep the floor, open the top','The water starts at 1, so the glass floor at 0 stays. It goes all the way to 5, the same as the top of the glass, so it replaces the lid and the tank is open. Compare with the hideout, where the air started at 0 and there was no floor.'],
+yours:[['Bigger tank','Glass to ~14, water to ~13.','to ~14 ~5 ~14'],['A school of fish','Put the spawn in a repeat.','repeat 5 times\n  spawn tropical fish'],['Sand floor','A sand slice before the water. Where does the water start now?','fill with sand\nfrom ~3 ~1 ~3 to ~7 ~1 ~7']],
+exit:[['Why does the water start at ~1 and not ~0?','The glass floor is at 0. Starting at 1 keeps it.'],['The glass goes from ~2 to ~8. What range does the water use?','~3 to ~7.']],
+checks:['Fish names in the animal list vary by version (cod, salmon, tropical fish). Pick any.','Axolotls work as a swap if your version has them.'],
+themes:['Axolotl tank','Ice rink (packed ice in place of water)','Lava-lamp look (orange stained glass)'],
+py:'Change the tank size by editing the numbers in Python. The walls must stay one block thick.'},
+
+{u:'A',name:'Team Flag',cmd:'flag',hook:'Your table group designs a flag on paper, then codes it into the sky.',
+concept:'Paint back to front. The background goes first, the details on top.',std:['MS-ALG-PS-02','MS-ALG-PS-03'],habit:'Collaboration',builds:'#1. Wrap It Up fits right after this.',
+start:'Each table designs an original team flag on grid paper, 9 wide and 6 tall, rectangles only. Then they write the fills in order on the back, as a list.',
+trip:'A group lists a stripe before the background, and the paper version comes out all white.',hear:'"The background has to go first."',
+code:[[1,'on chat command "flag"'],[2,'    fill with oak log from ~1 ~0 ~0 to ~1 ~9 ~0'],[3,'    fill with white wool from ~2 ~4 ~0 to ~10 ~9 ~0'],[4,'    fill with blue wool from ~2 ~6 ~0 to ~10 ~7 ~0']],
+steps:[['Rename the chat command to flag.','Nothing yet.'],
+['Build the pole: only the middle number changes.','A wooden pole, 10 blocks tall.'],
+['Add the white background. The last number stays 0 in both corners.','A flat white flag on the pole.'],
+['Add a stripe across the middle.','A blue stripe painted over the white.']],
+why:['Back to front','The last number is 0 in both corners, so every fill is a flat wall, like Wrap It Up\'s ribbon. Later fills paint over earlier ones. Background first, then stripes, then any small shapes.'],
+yours:[['Team colors','Change the white and blue.','fill with yellow wool ...'],['Your paper design','Code the flag your table drew, in your written order.','one fill per rectangle'],['An emblem','One block in the center: all three numbers stay the same.','fill with gold block\nfrom ~6 ~7 ~0 to ~6 ~7 ~0']],
+exit:[['Why does the white background go before the stripes?','Later fills paint over earlier ones. Stripes first would get covered.'],['Which number stays the same in every flag fill, and what does that make?','The last one, 0. It makes a flat wall.']],
+checks:['Ask for invented designs, not real logos.','Have the paper plan out before anyone logs in.'],
+themes:['Spirit week colors','Holiday banner','Class mascot banner'],
+py:'Add one more stripe by typing a new fill line in Python, not by copying.'},
+
+{u:'A',name:'Instant Bridge',cmd:'bridge',hook:'Stand at the edge of a river or cliff, type one word, and a railed bridge shoots across.',
+concept:'Hold two numbers still and you get a line. And ~ means "from me," not "in front of me."',std:['MS-ALG-PS-03'],habit:'Problem solving',builds:'#1 and #2. Skyfall Jr. fits right after this.',
+start:'Partners at two desks. One describes where to lay a row of index cards using only "first, middle, last number" directions. The builder can\'t look. No saying "forward."',
+trip:'"Forward" depends on where you face, and the builder faces a different way.',hear:'"You have to use the room, not your body."',
+code:[[1,'on chat command "bridge"'],[2,'    fill with stone bricks from ~1 ~-1 ~-1 to ~20 ~-1 ~1'],[3,'    fill with oak fence from ~1 ~0 ~-1 to ~20 ~0 ~-1'],[3,'    fill with oak fence from ~1 ~0 ~1 to ~20 ~0 ~1'],[4,'    fill with air from ~1 ~0 ~0 to ~20 ~2 ~0']],
+steps:[['Rename the chat command to bridge. Stand at the edge of water or a drop.','Nothing yet.'],
+['Fill the deck one block below your feet, 3 wide and 20 long.','A stone path. It may go behind you. Keep going.'],
+['Add two fence railings.','Railings on both sides.'],
+['Clear the walkway with air, 3 blocks high.','Trees or hills in the way are gone.']],
+why:['The bridge follows the compass','~ starts from where you stand, but the first number always means east, wherever you face. To aim the bridge, turn until the first coordinate goes up as you walk. In the railing, only the first number changes, so it is a line.'],
+yours:[['Longer','Make it 40 long.','to ~40 ~-1 ~1'],['Go west','Use minus numbers.','from ~-1 ~-1 ~-1\nto   ~-20 ~-1 ~1'],['Go north','Make a second command where the last number does the work.','on chat command "bridgenorth"']],
+exit:[['Your friend faces west and types bridge. Which way does it build?','East, behind them. The numbers follow the compass, not your face.'],['In a railing fill, which number changes, and why is it a line?','Only the first. Two numbers stay put, so it is one block wide and one high.']],
+checks:['Fence block name ("oak fence") in your version.','Pick a spawn spot near a river or ravine.'],
+themes:['Ice bridge (packed ice)','Jungle rope bridge (oak slabs)','Candy bridge (red and white wool railings)'],
+py:'Copy the whole function in Python, rename it, and make a second command that builds west.'},
+
+{u:'B',name:'Chicken Rain',cmd:'rain',hook:'Twenty chickens fall from the sky, one after another.',
+concept:'A repeat runs the same blocks again. A pause inside it spaces them out.',std:['MS-PRO-RD-17','MS-ALG-PS-02'],habit:'Curiosity',builds:'Nothing. Good start to loops.',
+start:'Write the steps for dropping 10 pennies into a cup, one at a time. Then clap 5 times as a class, as fast as you can. Then clap 5 times with a one-second wait.',
+trip:'Writing "drop a penny" ten times gets old.',hear:'"Just say do it 10 times."',
+code:[[1,'on chat command "rain"'],[1,'    say "Look up!"'],[2,'    spawn chicken at ~0 ~15 ~0',2],[3,'    repeat 20 times'],[3,'        spawn chicken at ~0 ~15 ~0'],[4,'        pause 200 ms']],
+steps:[['Rename the chat command to rain and add say "Look up!"','The message shows in chat.'],
+['Spawn one chicken 15 blocks above you.','One chicken flaps down.'],
+['Wrap the spawn in a repeat 20 block.','Predict first. They all pop out at once in a clump.'],
+['Add a pause of 200 ms inside the repeat, under the spawn.','Steady chicken rain.']],
+why:['Faster than you can see','The repeat really did spawn 20 chickens one at a time, but the computer did it in a blink. The pause inside the loop waits after every chicken. A pause outside the loop would only wait once.'],
+yours:[['Different animal','Rabbits, sheep, cats.','spawn rabbit at ~0 ~15 ~0'],['Heavier rain','More times, shorter pause.','repeat 40 times\npause 100 ms'],['Raining cats and dogs','Spawn a cat and a wolf each time around.','spawn cat ...\nspawn wolf ...']],
+exit:[['Without the pause, why did all 20 seem to appear at once?','The loop runs faster than the eye can follow.'],['Where would the pause go for one 5 second wait before the storm?','Above the repeat, outside the loop.']],
+checks:['Animals work on any difficulty.','Cap repeats near 50 and clean up with /kill @e[type=chicken] (cheats on).'],
+themes:['Spring bunnies','Fall turkeys (chickens)','Raining cats and dogs'],
+py:'Find the line with range(20). Predict, then change it to 5 and to 50.'},
+
+{u:'B',name:'Agent Staircase',cmd:'stairs',hook:'Your agent builds a staircase into the sky, one step at a time.',
+concept:'Find the part that repeats, write it once, put it in a loop.',std:['MS-PRO-RD-17','MS-ALG-PS-02'],habit:'Pattern spotting',builds:'#6 (repeat).',
+start:'Walk a real staircase (or a stack of books with fingers). Write the moves for one step only. A partner plays the agent and follows them exactly. Then write "climb 10 stairs."',
+trip:'Students write the whole climb, step by step, and lose count.',hear:'"Every step is the same three moves."',
+code:[[1,'on chat command "stairs"'],[1,'    agent teleport to player'],[2,'    agent set stone bricks count 64 in slot 1'],[3,'    agent move forward by 1',3],[3,'    agent move up by 1',3],[3,'    agent place down',3],[4,'    repeat 10 times'],[4,'        agent move forward by 1'],[4,'        agent move up by 1'],[4,'        agent place down']],
+steps:[['Rename to stairs and teleport the agent to you.','The agent appears at your feet.'],
+['Give the agent 64 stone bricks in slot 1.','Nothing you can see. It now has blocks to place.'],
+['Add move forward, move up, place down.','One block, one step.'],
+['Wrap those three in a repeat 10.','A 10-step staircase.']],
+why:['The loop body is one step','Only the three moves for one step go inside the repeat. Teleport and set item go outside, because they only need to happen once. That split, once versus every time, is the whole idea.'],
+yours:[['Gold stairs','Change the item.','agent set gold block ...'],['To the clouds','30 steps.','repeat 30 times'],['A turn','After the loop, turn left and add another repeat.','agent turn left\nrepeat 10 times ...']],
+exit:[['What is inside the repeat, and why only those three blocks?','The moves for one step. Setup only happens once, so it stays outside.'],['With repeat 25, how many blocks does the agent place?','25, one each time around.']],
+checks:['The agent needs blocks in its slot to place them.','Flat ground; the first step fails if a hill is in the way.'],
+themes:['Ice stairs','Candy stairs (pink and white concrete)','Stairway to the stars at night'],
+py:'Make the steps twice as wide by changing one number inside the loop. Predict first.'},
+
+{u:'B',name:'Sheep Pen',cmd:'pen',hook:'The agent walks a square and fences it in. Then the sheep arrive.',
+concept:'A loop inside a loop: the inside one builds a side, the outside one makes four sides.',std:['MS-PRO-RD-17','MS-ALG-PS-02'],habit:'Persistence',builds:'#7 (agent and repeat).',
+start:'Tape a square on the floor. One student walks it as the robot while the class counts and writes every move. Then rewrite it as short as possible.',
+trip:'The long version is 28 lines.',hear:'"It\'s the same side four times."',
+code:[[1,'on chat command "pen"'],[1,'    agent teleport to player'],[1,'    agent set oak fence count 64 in slot 1'],[1,'    agent move up by 1'],[2,'    repeat 6 times',2],[2,'        agent place down',2],[2,'        agent move forward by 1',2],[3,'    repeat 4 times'],[3,'        repeat 6 times'],[3,'            agent place down'],[3,'            agent move forward by 1'],[3,'        agent turn right'],[4,'on chat command "sheep"'],[4,'    repeat 3 times'],[4,'        spawn sheep at ~1 ~0 ~1']],
+steps:[['Rename to pen. Teleport the agent, give it fences, move it up 1.','The agent floats one block up.'],
+['Build one side: repeat 6, place down, move forward.','A straight fence, 6 posts long.'],
+['Add turn right after the side, and wrap it all in repeat 4.','A closed square pen.'],
+['Make a sheep command. Stand inside the pen and type it.','Three sheep in your pen.']],
+why:['Inside loop, outside loop','The inside repeat makes one side. The outside repeat does that side four times, turning after each. 6 times 4 is 24 posts, and nobody had to count them.'],
+yours:[['Bigger pen','Change only the inside number.','repeat 10 times'],['Other animals','Cows, pigs, horses.','spawn cow ...'],['Castle walls','A third loop around it all, moving up after each lap.','repeat 3 times\n  repeat 4 times ...\n  agent move up by 1']],
+exit:[['How many posts does the agent place? How did you know without counting?','24. 6 posts per side times 4 sides.'],['Which repeat makes one side, and which makes the square?','The inside one makes a side, the outside one makes the square.']],
+checks:['Fence name in the agent item picker.','Flat ground keeps the fence even.'],
+themes:['Horse corral','Pumpkin patch (carved pumpkins as the fence)','Snow fort walls (snow blocks)'],
+py:'You will see one for loop inside another. Point to the outer one, then change only the inner number.'},
+
+{u:'B',name:'Countdown Tower',cmd:'launch',hook:'A gold tower rises block by block, counting as it goes, then launches you to the top.',
+concept:'A loop can count. The counter is a variable, and you can use it as a number.',std:['MS-PRO-VD-16','MS-PRO-RD-17'],habit:'Precision',builds:'#6 and #7.',
+start:'Stack 10 cups. Write the steps with a blank: "Put a cup at height ___." Fill in the blank each time.',
+trip:'Writing the same sentence with a new number every time.',hear:'"The number just goes up by one."',
+code:[[1,'on chat command "launch"'],[2,'    for index from 0 to 9'],[2,'        place gold block at ~3 ~0 ~0',2],[3,'        place gold block at ~3 ~(index) ~0'],[4,'        say index'],[4,'        pause 300 ms'],[4,'    teleport to ~3 ~10 ~0']],
+steps:[['Rename the chat command to launch.','Nothing yet.'],
+['Add a for index from 0 to 9 loop. Inside it, place gold at ~3 ~0 ~0.','Predict first. Only one gold block.'],
+['Drag index into the middle number.','A tower, 10 blocks tall.'],
+['Say index and pause inside the loop. Teleport to the top after it.','The tower grows as chat counts 0 to 9, then you land on top.']],
+why:['The counter changes every time','In Step 2 the numbers never changed, so all 10 blocks went in the same spot. index is a variable the loop changes for you: 0, then 1, then 2. Plug it in and every block lands one higher.'],
+yours:[['Your material','Quartz, glass, diamond.','place diamond block ...'],['Taller','Count from 0 to 29.','for index from 0 to 29'],['A ramp','Use index in two numbers.','place at ~(index) ~(index) ~0']],
+exit:[['In Step 2, why did all 10 blocks land in one spot?','The position never changed. Every block went to ~3 ~0 ~0.'],['What does index equal the fourth time through?','3. It starts at 0.']],
+checks:['The for index block is in Loops.','Students drag the index variable into the position slot.'],
+themes:['Rocket launch (space week)','Lighthouse','Winter candle (white wool with a glowstone top)'],
+py:'You will see range(10). Predict the height, then change it so the tower is 25 tall.'},
+
+{u:'B',name:'Step Pyramid',cmd:'pyramid',hook:'Six layers, each one smaller, up to a single block at the top.',
+concept:'Use the counter in math. Each layer steps in by one on every side.',std:['MS-PRO-VD-16','MS-PRO-RD-17','MS-ALG-PS-02'],habit:'Reasoning',builds:'#9 (counting loop). Best for 8th; a stretch for 6th.',
+start:'On grid paper, draw the pyramid from the side, 11 wide at the bottom. Make a table: layer, start, end. Fill in layers 0 to 5.',
+trip:'Students guess the numbers before they spot the pattern.',hear:'"Start goes up one, end goes down one."',
+code:[[1,'on chat command "pyramid"'],[2,'    fill with sandstone from ~2 ~0 ~2 to ~12 ~0 ~12',2],[3,'    for i from 0 to 5'],[3,'        fill with sandstone from ~2 ~(i) ~2 to ~12 ~(i) ~12',3],[4,'        fill with sandstone from ~(2 + i) ~(i) ~(2 + i) to ~(12 - i) ~(i) ~(12 - i)']],
+steps:[['Rename the chat command to pyramid.','Nothing yet.'],
+['Fill one flat layer from ~2 ~0 ~2 to ~12 ~0 ~12.','A big flat sandstone square.'],
+['Put it in for i from 0 to 5 and use i for the middle number.','Predict first. A solid block, not a pyramid.'],
+['Use your table: start at 2 + i, end at 12 - i.','A step pyramid with one block on top.']],
+why:['Your table is the code','The table on paper went 2 to 12, then 3 to 11, then 4 to 10. The start is 2 + i and the end is 12 - i. At i = 5 both corners are 7, so the top is one block.'],
+yours:[['Gold cap','After the loop, one gold block above the top.','place gold block at ~7 ~6 ~7'],['Taller','Go to 9 and fix the end number so it still comes to a point.','for i from 0 to 9\nto ~(20 - i)'],['Holiday tree','Leaves and a log trunk.','fill with oak leaves ...']],
+exit:[['Layer 3: what are the start and end numbers?','5 and 9.'],['Why is the top one block?','At i = 5, start and end are both 7.']],
+checks:['Math + and - blocks drop into the position slots.','Give 6th graders the table before the code.'],
+themes:['Ancient civilizations tie-in','Holiday tree (leaves and log)','Volcano (stone with a magma block top)'],
+py:'Change the 12 to 20 and fix whatever else must change so it still ends in one block. (range(10), and 20 - i.)'},
+
+{u:'C',name:'Trail Blazer',cmd:'(walk)',hook:'No command at all. Wherever you walk, a gold trail follows you.',
+concept:'An event is code that waits for something to happen, then runs.',std:['MS-ALG-PS-02','MS-PRO-RD-17'],habit:'Curiosity',builds:'Nothing. Good start to events.',
+start:'Rules for the room: "When I clap, stand. When I snap, sit." Don\'t say when. Then each student writes three real-life "when ___, do ___" rules. Last, show a recipe: is it a when rule?',
+trip:'Students wait for a signal that comes at random.',hear:'"We don\'t know when, we just know what to do."',
+code:[[1,'on player walk'],[2,'    place gold block at ~0 ~-1 ~0'],[3,'on player sprint'],[3,'    place diamond block at ~0 ~-1 ~0'],[4,'on player fly'],[4,'    place glass at ~0 ~-2 ~0']],
+steps:[['Drag out an on player walk block from Player.','Nothing happens yet.'],
+['Inside it, place gold one block under your feet.','A gold trail wherever you walk.'],
+['Add on player sprint with a diamond block.','Walking leaves gold, sprinting leaves diamond.'],
+['Add on player fly with glass two blocks down.','Fly in Creative and a glass path builds under you.']],
+why:['Nobody typed anything','Every earlier challenge waited for a chat command. This one waits for walking. A chat command was an event all along: the game watches for something, then runs your blocks.'],
+yours:[['Your trail','Any block.','place pink wool ...'],['Swim trail','A fourth event.','on player swim\n  place sea lantern ...'],['Sky road','Fly higher; make the glass path 3 wide.','fill with glass from\n~-1 ~-2 ~-1 to ~1 ~-2 ~1']],
+exit:[['What makes this code run, since nobody types a command?','The walk event. It runs every time the game sees you walk.'],['Name another event from earlier Fridays.','The chat command.']],
+checks:['The trail stays in the world. Use a practice area, away from builds.','The walk event block has a dropdown for walk, sprint, fly, swim.'],
+themes:['Snow trail','Yellow brick road','Fall leaves (orange wool)'],
+py:'Find where walk is named. Change it to another movement using the editor\'s suggestions.'},
+
+{u:'C',name:'Build to Order',cmd:'tower 12',hook:'Type tower 5 or tower 50. Same code, different tower, and you ride to the top.',
+concept:'An input fills in a blank. num1 is whatever number the player types.',std:['MS-PRO-VD-16','MS-ALG-PS-03'],habit:'Testing',builds:'#5 and #9.',
+start:'Order cards at the "build shop": "Build a tower ___ tall." Customers fill in the blank, builders stack cubes. Then hand out a card with 10 already printed.',
+trip:'Every customer gets 10, whatever they wanted.',hear:'"Leave it blank so they can choose."',
+code:[[1,'on chat command "tower" with num1'],[2,'    fill with quartz block from ~2 ~0 ~2 to ~4 ~10 ~4',2],[3,'    fill with quartz block from ~2 ~0 ~2 to ~4 ~(num1) ~4'],[4,'    teleport to ~3 ~(num1 + 1) ~3']],
+steps:[['Rename to tower and press + on the chat block to add num1.','Nothing yet.'],
+['Fill a 3 by 3 tower 10 tall.','Every tower is the same.'],
+['Drag num1 into the middle number. Type tower 5, then tower 30.','Two different towers from one program.'],
+['Teleport to num1 + 1 over the center.','You land on top.']],
+why:['Same code, different answer','num1 is a blank the player fills when they type. The program never changes, but the tower does. That is why apps can take your input.'],
+yours:[['Test it','Predict, then try tower 1, tower 0, tower 100.','tower 0'],['Width too','Add num2 for the width.','to ~(num2) ~(num1) ~(num2)'],['Too tall?','Preview of ifs: refuse towers over 100.','if num1 > 100\n  say "Too tall!"']],
+exit:[['You type tower 12. What is num1?','12.'],['Why teleport to num1 + 1 and not num1?','num1 is the top block. +1 stands you on it, not inside it.']],
+checks:['Students type a space: tower 12.','Very big numbers hit the build limit, which is a good test case.'],
+themes:['Holiday tree height','Snowman stack','Class mascot statue'],
+py:'num1 appears inside the def. Write a second command, wall, that uses num1 for length.'},
+
+{u:'C',name:'Treasure Counter',cmd:'mine',hook:'A cube of diamond ore appears. Every one you break adds to your score.',
+concept:'A variable is a named box that remembers. You have to reset it on purpose.',std:['MS-PRO-VD-16','MS-PRO-RD-17'],habit:'Attention to detail',builds:'#11 (events).',
+start:'One student holds a whiteboard labeled SCORE. Others pick up paper "diamonds" and say "got one," and the keeper adds 1. Round two: don\'t erase.',
+trip:'Round two starts at last round\'s score.',hear:'"You have to erase it first."',
+code:[[1,'on chat command "mine"'],[4,'    set score to 0'],[1,'    fill with diamond ore from ~2 ~0 ~2 to ~4 ~2 ~4'],[1,'    say "Go!"'],[2,'on diamond ore broken'],[2,'    say "Got one!"',2],[3,'    change score by 1'],[3,'    say score']],
+steps:[['Rename to mine. Fill a 3 by 3 by 3 cube of diamond ore and say "Go!"','A diamond cube.'],
+['Add on block broken, set to diamond ore, with say "Got one!"','A message every time you break one.'],
+['Make a variable called score. Change it by 1 and say it.','The count goes 1, 2, 3. Now type mine again.'],
+['Add set score to 0 at the top of mine.','Every round starts at 0.']],
+why:['The box remembers','score keeps its number between events. That is why Step 3 kept counting from the last round. Resetting goes in the command that starts a round, not in the broken event.'],
+yours:[['Other treasure','Gold ore, emerald ore.','on gold ore broken'],['Mined out','Preview of ifs.','if score = 27\n  say "Mined out!"'],['Worth more','Two ores, two events, one score.','diamond: change by 5\ncoal: change by 1']],
+exit:[['Why does set score to 0 go in mine and not in the broken event?','The broken event runs every block. Resetting there keeps the score at 1.'],['How many diamonds are in a cube from ~2 to ~4 every way?','27. 3 times 3 times 3.']],
+checks:['On block broken is in the Blocks drawer.','Creative breaks blocks instantly.'],
+themes:['Pumpkin smash (fall)','Present hunt (red wool)','Fossil dig (bone blocks)'],
+py:'Find score += 1. Make each diamond worth 10.'},
+
+{u:'D',name:'Gold Detector',cmd:'hide',hook:'Gold is buried at a random spot. Walk around until the game says FOUND IT.',
+concept:'If asks a yes-or-no question. When the answer is no, nothing happens.',std:['MS-ALG-PS-02','MS-PRO-RD-17'],habit:'Persistence',builds:'#11 (walk event).',
+start:'Nine paper squares on the floor, a coin under one. A seeker steps on squares; the hider says "yes" only on the right one and stays silent otherwise. Write the hider\'s rule as "if ___ then ___."',
+trip:'A hider who answers "no" every step gets tiring; silence works.',hear:'"Only say something if it\'s there."',
+code:[[1,'on chat command "hide"'],[1,'    place gold block at ~3 ~-2 ~0',3],[4,'    place gold block at ~(pick random -5 to 5) ~-2 ~(pick random -5 to 5)'],[1,'    say "Hidden! Start walking."'],[2,'on player walk'],[2,'    if test for gold block at ~0 ~-2 ~0 then'],[2,'        say "FOUND IT!"'],[3,'        place gold block at ~0 ~-1 ~0']],
+steps:[['Rename to hide. Place gold two blocks down, 3 blocks east.','The grass looks normal. The gold is under it.'],
+['Add on player walk with if test for gold two blocks down, then say FOUND IT.','Walk 3 blocks east. FOUND IT!'],
+['Inside the if, place gold under your feet.','The spot lights up gold.'],
+['Swap 3 and 0 for pick random -5 to 5.','A new hidden spot every time.']],
+why:['Ask every step, answer once','The if runs every single step you take. Almost every time the answer is no, so nothing happens. That is selection: code that only runs when its question is true.'],
+yours:[['Three treasures','Repeat the hide 3 times.','repeat 3 times\n  place gold ...'],['Second treasure','Hide a diamond too, with a second if.','if test for diamond block'],['Score it','Bring back score from #13 and say when all 3 are found.','change score by 1']],
+exit:[['The if checks every step. Why do you only see FOUND IT once?','The answer is only yes when you stand right over the gold.'],['Why ~-2 and not ~-1?','~-1 is the block under your feet, which you can see. ~-2 hides it.']],
+checks:['Test for block is a hexagon block in the Blocks drawer.','For 6th grade, shrink the random range to -3 to 3.'],
+themes:['Buried treasure','Hidden present','Dinosaur dig (bone block)'],
+py:'Change which block is hidden and detected. Both lines must match.'},
+
+{u:'D',name:'Day/Night Switch',cmd:'switch',hook:'One command flips day to night and back, like a light switch.',
+concept:'The program remembers which way it is (true or false), then chooses with if/else.',std:['MS-PRO-VD-16','MS-PRO-RD-17'],habit:'Reasoning',builds:'#13 (variables) and #14 (if).',
+start:'One student holds a card, DAY on one side and NIGHT on the other. "Switch" means flip it. The class writes the rule. Then compare a doorbell: same button, always the same result.',
+trip:'The first rule people write is "make it night," which only works once.',hear:'"It depends what it is now."',
+code:[[2,'on start'],[2,'    set isNight to false'],[1,'on chat command "switch"'],[1,'    time set night',1],[2,'    if isNight then'],[2,'        time set day'],[3,'        set isNight to false'],[4,'        say "Good morning"'],[2,'    else'],[2,'        time set night'],[3,'        set isNight to true'],[4,'        say "Good night"']],
+steps:[['Rename to switch with time set night. Type it twice.','Night the first time. The second time, nothing changes.'],
+['Make isNight, set it false on start, and add if/else.','Predict first. Every switch makes night.'],
+['In each branch, flip isNight.','Day, night, day, night.'],
+['Add a message to each branch.','Good morning, good night.']],
+why:['Same button, two results','The if checks isNight. In Step 2 nothing ever changed it, so it stayed false and every switch made night. Each branch has to update the variable so the next switch knows where it is.'],
+yours:[['Weather too','Night brings rain.','weather set rain'],['Night visitors','Spawn bats at night.','repeat 5 times\n  spawn bat ...'],['Three-way','Number variable: 0 day, 1 sunset, 2 night.','set mode to mode + 1']],
+exit:[['Why does the same command do two different things?','The if checks isNight, which remembers what happened last time.'],['What goes wrong if you forget set isNight to true?','It stays false, so every switch makes night.']],
+checks:['True and false are in Logic. Time set is in Gameplay.','On start runs when the program starts; restart if it was already running.'],
+themes:['Spooky night (fall)','Longest night (winter)','Lights out game'],
+py:'Find the if and else lines. Swap what is inside them, predict, then run.'},
+
+{u:'D',name:'Mystery Box',cmd:'mystery',hook:'Roll the dice: chickens, a gold block, or a launch into the sky.',
+concept:'Random picks a number. If, else if, else chooses exactly one path.',std:['MS-PRO-RD-17','MS-ALG-PS-03'],habit:'Risk taking',builds:'#6, #14, #15.',
+start:'Roll a die: 1-2 means one action, 3-4 another, 5-6 a third. Act out a few rolls. Write the rule. Then a vending machine button that always gives the same snack: does it need an if?',
+trip:'Students try to give two prizes on one roll.',hear:'"Only one thing can happen."',
+code:[[1,'on chat command "mystery"'],[1,'    set pick to pick random 1 to 3'],[1,'    say pick'],[2,'    if pick = 1 then'],[2,'        repeat 5 times'],[2,'            spawn chicken at ~0 ~5 ~0'],[3,'    else if pick = 2 then'],[3,'        fill with gold block from ~2 ~0 ~2 to ~4 ~2 ~4'],[4,'    else'],[4,'        teleport to ~0 ~30 ~0']],
+steps:[['Rename to mystery. Set pick to random 1 to 3 and say it.','Random numbers in chat.'],
+['Add if pick = 1 with 5 chickens.','Chickens, sometimes. Nothing the rest of the time.'],
+['Press + for else if pick = 2 and fill gold.','Chickens or gold.'],
+['The last else launches you up.','Three different surprises.']],
+why:['One roll, one path','The computer checks the questions in order and stops at the first yes. The else catches everything left over. That is why two prizes never happen at once.'],
+yours:[['New prizes','Change what each does.','spawn cat ...'],['A fourth','Random 1 to 4 and one more else if.','else if pick = 3'],['Rig it','Make chickens twice as likely.','random 1 to 4\nif pick <= 2']],
+exit:[['Can two prizes happen on one roll? Why not?','No. Once one question is yes, the rest are skipped.'],['Type mystery 30 times. About how many launches?','About 10, one in three.']],
+checks:['Creative mode: the launch has no water to land in.','The + on the if block adds else if.'],
+themes:['Holiday surprise (use the Wrap It Up gift as prize 2)','Birthday pinata','Lucky block'],
+py:'You will see randint(1, 3). Make it 1 to 4 and type an elif for the new prize.'},
+
+{u:'E',name:'Village Kit',cmd:'home',hook:'Name a house once, then build a whole street with it.',
+concept:'A function is a named chunk of code. Build it once, call it anywhere.',std:['MS-PRO-PD-12'],habit:'Organization',builds:'#2 (the hideout becomes the house).',
+start:'A recipe card called "Make a sandwich." Then write a picnic plan that says "Make a sandwich" three times instead of copying the steps. Last, a plan with every step written out: does it use a named card?',
+trip:'Changing the sandwich means changing it in three places.',hear:'"Just change the card."',
+code:[[1,'function house'],[1,'    fill with oak planks from ~2 ~0 ~2 to ~6 ~4 ~6'],[1,'    fill with air from ~3 ~0 ~3 to ~5 ~3 ~5'],[1,'    fill with air from ~4 ~0 ~2 to ~4 ~1 ~2'],[3,'function tree'],[3,'    fill with oak log from ~9 ~0 ~4 to ~9 ~3 ~4'],[3,'    fill with oak leaves from ~8 ~4 ~3 to ~10 ~5 ~5'],[2,'on chat command "home"'],[2,'    call house'],[3,'    call tree']],
+steps:[['Make a function called house (Advanced, Functions). Put the hideout fills in it.','Nothing yet. A function waits to be called.'],
+['Make a home command that calls house.','A house.'],
+['Make a tree function and call it after house.','A house with a tree beside it.'],
+['Walk 15 blocks east and type home. Do it three times.','A street of matching houses.']],
+why:['Name it once, use it anywhere','The function is the recipe card. Because every fill uses ~, it builds from wherever you stand. Change the house once and every new house changes.'],
+yours:[['Remodel','Change only the house function.','fill with brick ...'],['Lamp posts','A third function.','function lamp'],['One-command street','Loop, call, teleport.','repeat 4 times\n  call house\n  call tree\n  teleport to ~12 ~0 ~0']],
+exit:[['You change the roof in house. How many places in your code changed?','One. Every call uses it.'],['Why does each house build in a new spot?','~ means from where you stand.']],
+checks:['Functions are under Advanced.','Leaves must touch the log or they may decay.'],
+themes:['Snowy village','Haunted street','Spring garden town'],
+py:'Each function is a def. Type a new def for a lamp and call it from home.'},
+
+{u:'E',name:'Mod Mashup',cmd:'(their own)',hook:'Students combine earlier challenges into their own mod, then test it on a classmate.',
+concept:'Real programmers test on someone else, then change one thing based on what they saw.',std:['MS-PRO-PD-15','MS-PRO-TR-20','MS-PRO-TR-19','MS-ALG-PS-02'],habit:'Collaboration',builds:'Any three or more earlier challenges. Works as the last Friday of a semester or a two-Friday project.',
+start:'Paper plan before any login: the mod\'s name, what the player types, what happens in order, and which earlier challenges it borrows from. A teacher check on the plan opens the computer.',
+trip:'Plans that say "it does cool stuff."',hear:'"First it ___, then it ___."',
+code:[],
+steps:[['Plan on paper: name, command, what happens in order, which challenges you borrow.','A plan someone else could follow.'],
+['Build it with the routine: one block at a time, run after each.','Your mod works for you.'],
+['Swap seats. A classmate reads your how-to card and plays. They fill out a feedback card.','Something they did that you didn\'t expect.'],
+['Change one thing because of the feedback. Write what you changed.','A better mod and a note on why.']],
+why:['You can\'t see your own blind spots','The person who wrote the code already knows how it works, so they can\'t see what is confusing. A tester shows you. One change based on what they saw is how real software gets better.'],
+yours:[['Two challenges','Combine any two.','gift + chicken rain'],['With a function','Three challenges, one named function.','function surprise'],['A win','Add a score or a win message.','if score = 10']],
+exit:[['What did your tester do that you didn\'t expect?','Answers vary; look for a specific action.'],['What did you change, and did it fix it?','Answers vary; look for one change tied to the feedback.']],
+checks:['Print feedback cards: what worked, what confused me, one idea.','Swap seats around the 25 minute mark.'],
+themes:['Holiday mod','Field day mod','End-of-year mod'],
+py:'Build it in Python only. Use Blocks only to look up a name.'}
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let taught={};try{taught=JSON.parse(localStorage.getItem('mcf-taught')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('mcf-taught',JSON.stringify(taught))}catch(e){}};
+let cur=0,bi=0;
+
+document.getElementById('legend').innerHTML=Object.entries(UNITS).map(([k,[n,v]])=>`<span><i style="background:var(${v})"></i>${n}</span>`).join('');
+document.getElementById('stdtable').innerHTML='<tr><th>Standard</th><th>What it asks</th><th>Challenges</th></tr>'+Object.entries(STD).map(([id,t])=>`<tr><td class="mono" style="white-space:nowrap">${id}</td><td>${t}</td><td>${C.map((c,i)=>c.std.includes(id)?i+1:null).filter(x=>x).join(', ')}</td></tr>`).join('');
+
+function grid(){
+  document.getElementById('grid').innerHTML=C.map((c,i)=>`<button class="slot${i===cur?' on':''}" style="--u:var(${UNITS[c.u][1]})" data-i="${i}" aria-label="Challenge ${i+1}: ${esc(c.name)}">${taught[i]?'<span class="done">✓ taught</span>':''}<b>${i+1}</b><span>${esc(c.name)}</span><em>${esc(UNITS[c.u][0])}</em></button>`).join('');
+}
+function full(c){return c.code.filter(l=>l[2]===undefined)}
+function codeHTML(lines,step){return lines.map(l=>{const t=esc(l[1]);return step&&l[0]===step?`<span class="n">${t}</span>`:t}).join('\n')}
+
+function detail(){
+  const c=C[cur],i=cur,u=`var(${UNITS[c.u][1]})`;
+  const fl=full(c);
+  document.getElementById('detail').innerHTML=`
+  <div class="head" style="--u:${u}">
+    <div class="bignum">${String(i+1).padStart(2,'0')}</div>
+    <div style="flex:1 1 320px">
+      <h2>${esc(c.name)}</h2>
+      <p class="hook">${esc(c.hook)}</p>
+      <div class="chips"><span class="chip u" style="--u:${u}">${esc(UNITS[c.u][0])}</span><span class="chip">Type: <span class="mono">${esc(c.cmd)}</span></span><span class="chip">Habit: ${esc(c.habit)}</span>${c.std.map(s=>`<span class="chip mono" title="${esc(STD[s])}">${s}</span>`).join('')}</div>
+    </div>
+    <div class="btns">
+      <button class="act" id="present">Show on the board</button>
+      <button class="act ghost" id="mark" aria-pressed="${!!taught[i]}">${taught[i]?'✓ Taught':'Mark as taught'}</button>
+    </div>
+  </div>
+  <div class="plan">
+    <div>
+      <div class="card why"><p class="lab">The concept</p><p style="font-size:18px;font-weight:600">${esc(c.concept)}</p><p class="lab" style="margin-top:8px">Builds on</p><p>${esc(c.builds)}</p></div>
+      <div class="card"><h3>Before the screens · 5 min</h3><p>${esc(c.start)}</p><p><b>Where they trip:</b> ${esc(c.trip)}</p><p><b>Listen for:</b> ${esc(c.hear)} That is the moment to name the idea.</p></div>
+      <div class="card"><h3>The four steps</h3><ol class="steps">${c.steps.map(s=>`<li><span>${esc(s[0])}</span><span class="see"><b>You should see:</b> ${esc(s[1])}</span></li>`).join('')}</ol></div>
+      <div class="card why"><h3>${esc(c.why[0])}</h3><p>${esc(c.why[1])}</p></div>
+    </div>
+    <div>
+      ${fl.length?`<div class="card"><h3>The finished program</h3><pre class="code">${codeHTML(fl)}</pre></div>`:`<div class="card"><h3>The plan card</h3><pre class="code">Mod name:\nPlayer types:\nFirst it...\nThen it...\nLast it...\nBorrowed from challenges #__, #__, #__</pre></div>`}
+      <div class="card"><h3>Make it yours</h3><div class="three">${c.yours.map((y,k)=>`<div><h4>${['First','Then','Stretch'][k]}: ${esc(y[0])}</h4><p>${esc(y[1])}</p><code style="white-space:pre-wrap">${esc(y[2])}</code></div>`).join('')}</div></div>
+      <div class="card"><h3>Exit card</h3>${c.exit.map((q,k)=>`<details><summary>${k+1}. ${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}</div>
+      <div class="card"><h3>8th grade Python track</h3><p>${esc(c.py)}</p></div>
+      <div class="card"><h3>Check before class</h3><ul class="tight">${c.checks.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="lab" style="margin-top:10px">Swappable themes</p><div class="chips" style="margin-top:4px">${c.themes.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div></div>
+    </div>
+  </div>`;
+  document.getElementById('present').onclick=()=>openBoard();
+  document.getElementById('mark').onclick=()=>{taught[i]=!taught[i];if(!taught[i])delete taught[i];save();grid();detail()};
+}
+function go(i,scroll){cur=i;grid();detail();try{history.replaceState(null,'','#c'+(i+1))}catch(e){}if(scroll)document.getElementById('detail').scrollIntoView({behavior:'smooth',block:'start'})}
+document.getElementById('grid').addEventListener('click',e=>{const b=e.target.closest('.slot');if(b)go(+b.dataset.i,true)});
+
+// board mode
+function slides(c,i){
+  const s=[];const tag=`${i+1} · ${c.name}`;
+  s.push({h:`<p class="bl">Minecraft Friday ${i+1}</p><h2 class="bt" style="font-size:clamp(40px,7vw,110px);color:var(--amb)">${esc(c.name)}</h2><p class="btext">${esc(c.hook)}</p><p class="btext" style="color:var(--mute)">Type: <span class="mono" style="font-size:1em;color:var(--ink)">${esc(c.cmd)}</span></p>`});
+  s.push({h:`<p class="bl">Before the screens</p><h2 class="bt">Hands first, computers after</h2><p class="btext">${esc(c.start)}</p>`});
+  if(c.code.length){const fl=full(c);s.push({h:`<p class="bl">Predict</p><h2 class="bt">What will this build?</h2><div class="bcode">${codeHTML(fl)}</div>`})}
+  s.push({h:`<p class="bl">How every step works</p><h2 class="bt">Four moves, every step</h2><div class="bcards" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><h4>1</h4><p>Read the sentence at the top.</p></div><div><h4>2</h4><p>Add or change only the <b style="color:var(--amb)">orange</b> block.</p></div><div><h4>3</h4><p>Play, then T, then type ${esc(c.cmd)}.</p></div><div><h4>4</h4><p>Does yours match "You should see"?</p></div></div>`});
+  c.steps.forEach((st,k)=>{
+    const n=k+1;const lines=c.code.filter(l=>l[0]<=n&&(l[2]===undefined||l[2]>=n));
+    s.push({h:`<p class="bl">Step ${n} of 4 · ${esc(tag)}</p><h2 class="bt" style="font-size:clamp(24px,3.4vw,52px)">${esc(st[0])}</h2>${lines.length?`<div class="bcode">${lines.map(l=>l[0]===n?`<span class="n">${esc(l[1])}</span>`:`<span class="o">${esc(l[1])}</span>`).join('\n')}</div>`:''}<div class="bsee"><b>You should see</b>${esc(st[1])}</div>`});
+    if(k===2)s.push({h:`<p class="bl">Why?</p><h2 class="bt">${esc(c.why[0])}</h2><p class="btext">${esc(c.why[1])}</p>`});
+  });
+  s.push({h:`<p class="bl">Make it yours</p><h2 class="bt">Change one thing at a time</h2><div class="bcards">${c.yours.map((y,k)=>`<div><p style="color:var(--mute);margin:0 0 4px">${['First','Then','Stretch'][k]}</p><h4>${esc(y[0])}</h4><p>${esc(y[1])}</p><p class="mono" style="margin-top:10px;white-space:pre-wrap;font-size:clamp(13px,1.3vw,20px)">${esc(y[2])}</p></div>`).join('')}</div>`});
+  s.push({cls:'accent',h:`<p class="bl">Exit card · answer in your own words</p><h2 class="bt">Two questions before you go</h2>${c.exit.map((q,k)=>`<p class="bq">${k+1}. ${esc(q[0])}</p>`).join('')}`});
+  return s;
+}
+let S=[];
+const B=document.getElementById('board'),BS=document.getElementById('bslide');
+function drawB(){const sl=S[bi];BS.innerHTML=sl.h;B.className=sl.cls||'';B.style.background=sl.cls?'var(--amb)':'var(--bg)';document.getElementById('bwhere').textContent=`${cur+1} · ${C[cur].name} · ${bi+1} of ${S.length}`;document.getElementById('bprev').disabled=bi===0;document.getElementById('bnext').disabled=bi===S.length-1}
+function openBoard(){S=slides(C[cur],cur);bi=0;B.hidden=false;drawB();document.getElementById('bnext').focus()}
+function closeB(){B.hidden=true;try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
+document.getElementById('bprev').onclick=()=>{if(bi>0){bi--;drawB()}};
+document.getElementById('bnext').onclick=()=>{if(bi<S.length-1){bi++;drawB()}};
+document.getElementById('bclose').onclick=closeB;
+document.getElementById('bfull').onclick=()=>{try{const p=B.requestFullscreen&&B.requestFullscreen();if(p&&p.catch)p.catch(()=>{})}catch(e){}};
+document.addEventListener('keydown',e=>{if(B.hidden)return;if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();document.getElementById('bnext').click()}else if(e.key==='ArrowLeft'||e.key==='PageUp'){document.getElementById('bprev').click()}else if(e.key==='Escape'){closeB()}});
+
+function route(){const m=/^#c(\d+)$/.exec(location.hash);const n=m?+m[1]-1:0;go(n>=0&&n<C.length?n:0,false)}
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+
+</body></html>
